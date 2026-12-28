@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="340" viewBox="0 0 1180 340" role="img" aria-labelledby="name description">
+  <title id="name">ObbyPace, a Roblox Studio route timer</title>
+  <desc id="description">At 18 studs per second a 148-stud sprint takes 8.22 seconds. A 1.25 second penalty takes the player 0.47 seconds past a nine-second limit.</desc>
+  <defs>
+    <linearGradient id="navy" x2="1" y2="0.5">
+      <stop stop-color="#101c33"/><stop offset="1" stop-color="#101521"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#6c8bb7" opacity=".22"/>
+    </pattern>
+    <pattern id="penalty" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="10" height="10" fill="#ff988b"/><rect width="3" height="10" fill="#c66367"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1180" height="340" rx="22" fill="url(#navy)"/>
+  <rect x="16" y="16" width="468" height="308" fill="url(#dots)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(48 60) skewX(-23)" fill="#b9f677">
+      <rect width="12" height="30" x="10"/><rect width="12" height="30" x="28"/><rect width="12" height="30" x="46"/>
+    </g>
+    <text x="122" y="82" font-size="16" letter-spacing="3.1" font-weight="700" fill="#b9f677">ROBLOX STUDIO</text>
+    <text x="41" y="175" font-weight="bold" font-size="82" letter-spacing="-4" fill="#f3f6fb">ObbyPace</text>
+    <g fill="#c1d0e7" font-size="24">
+      <text x="47" y="230">How much time does</text>
+      <text x="47" y="262">one mistake cost?</text>
+    </g>
+    <rect x="489" y="24" width="666" height="292" rx="14" fill="#1a2437" stroke="#304058"/>
+    <text x="523" y="65" font-weight="bold" font-size="17" letter-spacing="1.2" fill="#c1d0e7">148 STUDS   /   18 STUDS PER SECOND</text>
+    <text x="1059" y="65" text-anchor="end" font-weight="bold" font-size="17" fill="#ffd36a">9 s limit</text>
+    <g fill="#f3f6fb" font-size="20" font-weight="bold">
+      <text x="523" y="114">Clean run</text>
+      <text x="523" y="208">One hit</text>
+    </g>
+    <g font-size="20" text-anchor="end" font-weight="bold">
+      <text x="1044" y="114" fill="#b9f677">8.22 s</text>
+      <text x="1044" y="208" fill="#ffada3">9.47 s</text>
+    </g>
+    <g fill="#33435c">
+      <rect x="524" y="129" width="596" height="23" rx="4"/>
+      <rect x="524" y="223" width="596" height="23" rx="4"/>
+    </g>
+    <rect x="524" y="129" width="490.0444" height="23" rx="4" fill="#b9f677"/>
+    <rect x="524" y="223" width="490.0444" height="23" rx="4" fill="#95b5d7"/>
+    <rect x="1014.0444" y="223" width="74.5" height="23" fill="url(#penalty)"/>
+    <path d="M1060.4 78 V256" stroke="#ffd36a" stroke-dasharray="5 5" stroke-width="2.5"/>
+    <g font-size="16" fill="#c1d0e7">
+      <text x="524" y="284">0 s</text><text x="822" y="284" text-anchor="middle">5 s</text><text x="1120" y="284" text-anchor="end">10 s</text>
+    </g>
+  </g>
+</svg>
