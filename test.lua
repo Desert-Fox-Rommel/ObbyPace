@@ -90,6 +90,21 @@ test("Reject empty, short and oversized routes", function()
     big[101]={x=101,z=1}
     rejected(big,opts())
 end)
+test("Reject missing, zero and fractional checkpoint numbers", function()
+    for _,key in ipairs({10, 1e15, 0, -1, 2.5}) do
+        local pts={course[1],course[2],[key]=course[3]}
+        local r,reason=Pace.measure(pts,opts())
+        assert(not r and reason:find("no gaps",1,true))
+        assert(pts[1]==course[1] and pts[2]==course[2] and pts[key]==course[3])
+    end
+    rejected({[2]=course[1],[3]=course[2]},opts())
+    local two,o={course[1],course[2]},opts()
+    o.retrace=true
+    assert(#calc(o).legs==4 and #assert(Pace.measure(two,o)).legs==2)
+    local full={}
+    for i=1,100 do full[i]={x=i,z=1} end
+    assert(#assert(Pace.measure(full,o)).legs==198)
+end)
 test("Bad coordinates return messages", function()
     for _,p in ipairs({false, {}, {x="1",z=1},{x=1,z=math.huge},{x=0/0,z=2},{x=1e8,z=1}}) do
         rejected({course[1],p},opts())
