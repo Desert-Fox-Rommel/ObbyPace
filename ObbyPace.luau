@@ -15,6 +15,19 @@ local function checkPoint(point)
         and math.abs(point.x) <= 1e7 and math.abs(point.z) <= 1e7
 end
 
+-- Point 10 after points 1 and 2 must not be dropped, and # can stop at a gap. So count the keys.
+local function numbered(route)
+    local count, highest = 0, 0
+    for key in pairs(route) do
+        if type(key) == "number" then
+            if key < 1 or key % 1 ~= 0 then return false end
+            count = count + 1
+            highest = math.max(highest, key)
+        end
+    end
+    return count == highest
+end
+
 local function gapStatus(gap, penalty)
     if gap <= EPS then return "late" end
     if penalty > 0 and gap - penalty <= EPS then return "tight" end
@@ -25,6 +38,9 @@ end
 -- route is a dense list of {x = number, z = number, name = optional string}.
 -- wait is the total planned delay for the entire run, including any return.
 function Pace.measure(route, settings)
+    if type(route) == "table" and not numbered(route) then
+        return nil, "Number the checkpoints 1, 2, 3 and so on, with no gaps."
+    end
     if type(route) ~= "table" or #route < 2 or #route > MAX_POINTS then
         return nil, "Choose 2 to 100 checkpoints."
     end
